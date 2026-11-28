@@ -5,6 +5,7 @@
   #menu-dropdown .menu-decade[open] > summary {
     font-weight: bold;
   }
+
   /*
    * Untermenü mit dynamischen Spalten:
    * Symbol | Playlistname | Songanzahl
@@ -14,6 +15,7 @@
     grid-template-columns: 1fr;
     min-width: max-content;
   }
+
   #menu-dropdown .menu-submenu > a {
     display: grid;
     grid-template-columns: 22px minmax(max-content, 1fr) auto;
@@ -23,29 +25,40 @@
     color: #facc15;
     text-decoration: none;
   }
+
   #menu-dropdown .menu-submenu > a > svg {
     width: 22px;
     height: 22px;
     flex-shrink: 0;
   }
+
   #menu-dropdown .menu-playlist-name {
     text-align: left;
     white-space: nowrap;
   }
+
   #menu-dropdown .menu-song-count {
     text-align: right;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
   }
+
   #menu-dropdown .menu-song-count:empty {
     display: none;
   }
+
   /* Aktive Playlist weiterhin fett */
   #menu-dropdown .menu-submenu a[aria-current="page"] {
     font-weight: bold;
   }
+
   /* Bei angekündigten Jahrzehnten keinen Pfeil anzeigen */
   #menu-dropdown .menu-decade[data-coming-soon] > summary .menu-arrow {
+    display: none !important;
+  }
+
+  /* Vorübergehend zurückgestellte Sender */
+  #menu-dropdown .menu-submenu > a[data-temporarily-hidden] {
     display: none !important;
   }
 </style>
@@ -69,10 +82,12 @@
       <span>1960 - 1969</span>
       <span class="menu-arrow" aria-hidden="true"></span>
     </summary>
+
     <div class="menu-submenu">
       <a href="./"
          style="color: #facc15;"
          data-playlist="1960th_radio">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -84,6 +99,7 @@
           <circle cx="9" cy="14" r="3"/>
           <path d="M15 12h3M15 16h3"/>
         </svg>
+
         <span class="menu-playlist-name">Radio-Mix</span>
         <span class="menu-song-count"></span>
       </a>
@@ -97,11 +113,14 @@
       <span>1970 - 1979</span>
       <span class="menu-arrow" aria-hidden="true"></span>
     </summary>
+
     <div class="menu-submenu">
 
+      <!-- 1970-1974 RADIO MIX -->
       <a href="./"
          style="color: #facc15;"
          data-playlist="1970th_radio">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -113,13 +132,16 @@
           <circle cx="9" cy="14" r="3"/>
           <path d="M15 12h3M15 16h3"/>
         </svg>
+
         <span class="menu-playlist-name">1970-1974 Radio Mix</span>
         <span class="menu-song-count"></span>
       </a>
 
+      <!-- 1970-1974 ROCK MIX -->
       <a href="./"
          style="color: #facc15;"
          data-playlist="1970th_rock">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -131,13 +153,24 @@
           <circle cx="9" cy="14" r="3"/>
           <path d="M15 12h3M15 16h3"/>
         </svg>
+
         <span class="menu-playlist-name">1970-1974 Rock Mix</span>
         <span class="menu-song-count"></span>
       </a>
 
+      <!--
+        1975-1979 RADIO MIX
+        VORÜBERGEHEND AUSGEBLENDET
+        Grund: Coverbild noch nicht vorhanden.
+        Zur Freigabe data-temporarily-hidden entfernen.
+      -->
       <a href="./"
          style="color: #facc15;"
-         data-playlist="1975th_radio">
+         data-playlist="1975th_radio"
+         data-temporarily-hidden
+         aria-hidden="true"
+         tabindex="-1">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -149,6 +182,7 @@
           <circle cx="9" cy="14" r="3"/>
           <path d="M15 12h3M15 16h3"/>
         </svg>
+
         <span class="menu-playlist-name">1975-1979 Radio Mix</span>
         <span class="menu-song-count"></span>
       </a>
@@ -171,10 +205,12 @@
       <span>1990 - 1999</span>
       <span class="menu-arrow" aria-hidden="true"></span>
     </summary>
+
     <div class="menu-submenu">
       <a href="./"
          style="color: #facc15;"
          data-playlist="1990th_radio">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -186,12 +222,15 @@
           <circle cx="9" cy="14" r="3"/>
           <path d="M15 12h3M15 16h3"/>
         </svg>
+
         <span class="menu-playlist-name">Radio-Mix</span>
         <span class="menu-song-count"></span>
       </a>
+
       <a href="./"
          style="color: #facc15;"
          data-playlist="1990th_dance">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -205,6 +244,7 @@
           <path d="M10 13 L5 20"/>
           <path d="M15 16 L20 21"/>
         </svg>
+
         <span class="menu-playlist-name">Dance-Mix</span>
         <span class="menu-song-count"></span>
       </a>
@@ -218,10 +258,12 @@
       <span>2000 - 2009</span>
       <span class="menu-arrow" aria-hidden="true"></span>
     </summary>
+
     <div class="menu-submenu">
       <a href="./"
          style="color: #facc15;"
          data-playlist="2000th_radio">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -233,12 +275,15 @@
           <circle cx="9" cy="14" r="3"/>
           <path d="M15 12h3M15 16h3"/>
         </svg>
+
         <span class="menu-playlist-name">Radio-Mix</span>
         <span class="menu-song-count"></span>
       </a>
+
       <a href="./"
          style="color: #facc15;"
          data-playlist="2000th_dance">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -246,13 +291,14 @@
              stroke-linejoin="round"
              aria-hidden="true">
           <circle cx="12" cy="4" r="2"/>
+          <path d="M12 6 L10 13 L15 16"/>
           <path d="M11 8 L5 5 L3 2"/>
           <path d="M11 9 L17 7 L21 10"/>
           <path d="M10 13 L5 20"/>
-          <path d="M15 16 L20 21"/>
           <circle cx="12" cy="4" r="2"/>
           <path d="M12 6 L10 13 L15 16"/>
         </svg>
+
         <span class="menu-playlist-name">Dance-Mix</span>
         <span class="menu-song-count"></span>
       </a>
@@ -266,10 +312,12 @@
       <span>2010 - 2019</span>
       <span class="menu-arrow" aria-hidden="true"></span>
     </summary>
+
     <div class="menu-submenu">
       <a href="./"
          style="color: #facc15;"
          data-playlist="2010th_radio">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -282,12 +330,15 @@
           <path d="M15 12h3M15 16h3"/>
           <path d="M11 8 L5 5 L3 2"/>
         </svg>
+
         <span class="menu-playlist-name">Radio-Mix</span>
         <span class="menu-song-count"></span>
       </a>
+
       <a href="./"
          style="color: #facc15;"
          data-playlist="2010th_dance">
+
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
              stroke="#facc15" stroke-width="2"
@@ -301,6 +352,7 @@
           <path d="M10 13 L5 20"/>
           <path d="M15 16 L20 21"/>
         </svg>
+
         <span class="menu-playlist-name">Dance-Mix</span>
         <span class="menu-song-count"></span>
       </a>
