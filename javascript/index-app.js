@@ -90,10 +90,26 @@
     button.title = "Link kopieren";
     button.setAttribute("aria-label", "Link kopieren");
 
-    /* Link ohne sichtbare Rückmeldung kopieren */
+    let copiedTimeout = null;
+
+    /* Link kopieren und Erfolg durch Farbwechsel anzeigen */
     button.addEventListener("click", async function () {
       try {
         await copyToClipboard(shareUrl);
+
+        /* Erfolgreich kopiert: Hellgrau aktivieren */
+        button.classList.add("copied");
+
+        /* Bei erneutem Klick die Zeit neu starten */
+        if (copiedTimeout !== null) {
+          clearTimeout(copiedTimeout);
+        }
+
+        copiedTimeout = setTimeout(function () {
+          button.classList.remove("copied");
+          copiedTimeout = null;
+        }, 2000);
+
       } catch (error) {
         console.error(
           "Share-Link konnte nicht kopiert werden:",
