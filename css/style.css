@@ -218,17 +218,19 @@ iframe {
   color: #111827;
 
   cursor: pointer;
-  transition: background-color 0.2s;
 }
 
-.share-button:hover {
-  background: #eab308;
-}
-
-/* Erfolgreich kopiert:
-   2 Sekunden hellgrau (Steuerung per JavaScript) */
+/* Normal, Hover und bisherige copied-Klasse:
+   dauerhaft gelb, solange nicht gedrückt */
+.share-button:hover,
 .share-button.copied,
 .share-button.copied:hover {
+  background: #facc15;
+}
+
+/* Nur während des Drückens hellgrau */
+.share-button:active,
+.share-button.copied:active {
   background: #D1D5DB;
 }
 
