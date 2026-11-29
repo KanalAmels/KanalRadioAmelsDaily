@@ -86,81 +86,18 @@
 
     const shareUrl = SHARE_BASE + shareFile;
 
-    let feedbackTimeout = null;
-
+    /* Hover-Hinweis bleibt dauerhaft unverändert */
     button.title = "Link kopieren";
     button.setAttribute("aria-label", "Link kopieren");
 
+    /* Link ohne sichtbare Rückmeldung kopieren */
     button.addEventListener("click", async function () {
       try {
         await copyToClipboard(shareUrl);
-
-        button.title = "Link kopiert!";
-        button.setAttribute(
-          "aria-label",
-          "Link kopiert!"
-        );
-
-        /* Kleine sichtbare Bestätigung */
-        let feedback = document.getElementById(
-          "radio-share-feedback"
-        );
-
-        if (!feedback) {
-          feedback = document.createElement("span");
-          feedback.id = "radio-share-feedback";
-
-          feedback.setAttribute("role", "status");
-          feedback.setAttribute("aria-live", "polite");
-
-          feedback.style.position = "fixed";
-          feedback.style.left = "50%";
-          feedback.style.bottom = "24px";
-          feedback.style.transform = "translateX(-50%)";
-          feedback.style.zIndex = "9999";
-          feedback.style.padding = "10px 16px";
-          feedback.style.borderRadius = "10px";
-          feedback.style.background = "#facc15";
-          feedback.style.color = "#111827";
-          feedback.style.fontWeight = "bold";
-          feedback.style.boxShadow =
-            "0 4px 15px rgba(0, 0, 0, 0.3)";
-
-          document.body.appendChild(feedback);
-        }
-
-        feedback.textContent = "✓ Link kopiert!";
-        feedback.hidden = false;
-
-        if (feedbackTimeout) {
-          clearTimeout(feedbackTimeout);
-        }
-
-        feedbackTimeout = setTimeout(function () {
-          feedback.hidden = true;
-
-          button.title = "Link kopieren";
-          button.setAttribute(
-            "aria-label",
-            "Link kopieren"
-          );
-        }, 2000);
-
       } catch (error) {
         console.error(
           "Share-Link konnte nicht kopiert werden:",
           error
-        );
-
-        button.title = "Kopieren fehlgeschlagen";
-        button.setAttribute(
-          "aria-label",
-          "Kopieren fehlgeschlagen"
-        );
-
-        alert(
-          "Der Link konnte nicht automatisch kopiert werden.\n\n" +
-          shareUrl
         );
       }
     });
