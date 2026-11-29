@@ -114,10 +114,7 @@ iframe {
   }
 }
 
-/* =========================================
-   Radiosteuerung – unverändert
-   ========================================= */
-
+/* Steuerung */
 .controls {
   display: flex;
   justify-content: center;
@@ -140,7 +137,7 @@ iframe {
 }
 
 /* =========================================
-   Footer
+   Unterer Bereich – Footer
    ========================================= */
 
 .footer {
@@ -149,81 +146,45 @@ iframe {
   margin: 22px auto 0;
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 12px;
 }
 
-/* Slogan */
+/* Slogan: gelb und linksbündig */
 .tagline {
   color: #facc15;
   font-size: 14px;
-  line-height: 1.35;
   margin: 0;
   text-align: left;
-  flex-shrink: 0;
 }
 
-/* Bereich für Teilen und YouTube */
+/* Gemeinsamer Bereich für beide Buttons */
 .footer-actions {
   display: flex;
   justify-content: flex-end;
-  align-items: center;
+  align-items: stretch;
   gap: 8px;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
-/* Gemeinsame Grundoptik */
-.share-button,
+/* =========================================
+   YouTube-Button – Originaldesign aus Daily
+   ========================================= */
+
 .youtube-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  border-radius: 10px;
-  font-family: inherit;
-  font-weight: bold;
-  line-height: 1;
-  text-decoration: none;
-  white-space: nowrap;
-  cursor: pointer;
-
-  transition:
-    background-color 0.2s,
-    transform 0.15s;
-}
-
-/* =========================================
-   Teilen-Button
-   Gelb, quadratisch, 30 x 30 Pixel
-   ========================================= */
-
-.share-button {
-  width: 30px;
-  height: 30px;
-  min-width: 30px;
-  padding: 0;
-
-  background: #facc15;
-  color: #111827;
-}
-
-.share-button:hover {
-  background: #eab308;
-}
-
-/* =========================================
-   YouTube-Button
-   Originalgröße wie auf Daily
-   ========================================= */
-
-.youtube-button {
-  height: 30px;
-  padding: 0 12px;
   gap: 6px;
-
   background: #ff0033;
-  color: #ffffff;
-  font-size: 11px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
 .youtube-button:hover {
@@ -231,35 +192,49 @@ iframe {
 }
 
 /* =========================================
-   Symbole
+   Teilen-Button
+   Gelb, quadratisch und gleich hoch
+   wie der YouTube-Button
    ========================================= */
+
+.share-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  aspect-ratio: 1 / 1;
+  align-self: stretch;
+
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+
+  background: #facc15;
+  color: #111827;
+
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.share-button:hover {
+  background: #eab308;
+}
 
 /* Teilen-Pfeil */
 .share-button .footer-button-icon {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
-/* YouTube-Symbol */
-.youtube-button span[aria-hidden="true"] {
-  display: inline-block;
-  font-size: 13px;
-  line-height: 1;
-}
-
-/* =========================================
-   Interaktion
-   ========================================= */
-
-/* Dezenter Klickeffekt */
+/* Klickeffekt */
 .share-button:active,
 .youtube-button:active {
   transform: scale(0.97);
 }
 
-/* Sichtbare Tastaturfokussierung */
+/* Tastaturbedienung */
 .share-button:focus-visible,
 .youtube-button:focus-visible {
   outline: 3px solid #ffffff;
@@ -270,28 +245,17 @@ iframe {
    Kleine Displays
    ========================================= */
 
-@media (max-width: 440px) {
+@media (max-width: 380px) {
   .footer {
-    flex-direction: row;
-    align-items: flex-end;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .tagline {
-    font-size: 13px;
+    text-align: left;
   }
 
   .footer-actions {
-    gap: 6px;
-  }
-}
-
-@media (max-width: 340px) {
-  .youtube-button {
-    padding: 0 10px;
-    font-size: 10px;
-  }
-
-  .youtube-button span[aria-hidden="true"] {
-    font-size: 12px;
+    align-self: flex-end;
   }
 }
