@@ -218,11 +218,18 @@ iframe {
   color: #111827;
 
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
 }
 
 .share-button:hover {
   background: #eab308;
+}
+
+/* Erfolgreich kopiert:
+   2 Sekunden hellgrau (Steuerung per JavaScript) */
+.share-button.copied,
+.share-button.copied:hover {
+  background: #D1D5DB;
 }
 
 /* Teilen-Pfeil */
@@ -233,8 +240,7 @@ iframe {
   flex-shrink: 0;
 }
 
-/* Klickeffekt */
-.share-button:active,
+/* Klickeffekt nur beim YouTube-Button */
 .youtube-button:active {
   transform: scale(0.97);
 }
