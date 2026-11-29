@@ -162,7 +162,7 @@ iframe {
 .footer-actions {
   display: flex;
   justify-content: flex-end;
-  align-items: stretch;
+  align-items: center;
   gap: 8px;
   flex-shrink: 0;
 }
@@ -176,14 +176,18 @@ iframe {
   align-items: center;
   justify-content: center;
   gap: 6px;
+
+  height: 34px;
+  padding: 0 12px;
+
   background: #ff0033;
   color: white;
   text-decoration: none;
   border-radius: 8px;
-  padding: 9px 12px;
   font-size: 13px;
   font-weight: bold;
   white-space: nowrap;
+
   transition: background 0.2s;
 }
 
@@ -192,9 +196,7 @@ iframe {
 }
 
 /* =========================================
-   Teilen-Button
-   Gelb, quadratisch und gleich hoch
-   wie der YouTube-Button
+   Teilen-Button – exakt quadratisch
    ========================================= */
 
 .share-button {
@@ -202,8 +204,11 @@ iframe {
   align-items: center;
   justify-content: center;
 
-  aspect-ratio: 1 / 1;
-  align-self: stretch;
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  min-height: 34px;
+  flex: 0 0 34px;
 
   padding: 0;
   border: 0;
