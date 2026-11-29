@@ -136,7 +136,10 @@ iframe {
   cursor: pointer;
 }
 
-/* Unterer Bereich */
+/* =========================================
+   Footer
+   ========================================= */
+
 .footer {
   width: 100%;
   max-width: 480px;
@@ -147,41 +150,143 @@ iframe {
   gap: 12px;
 }
 
-/* Slogan: gelb und linksbündig */
+/* Slogan */
 .tagline {
   color: #facc15;
   font-size: 14px;
+  line-height: 1.4;
   margin: 0;
   text-align: left;
+  flex-shrink: 0;
 }
 
+/* Gemeinsamer Bereich für Teilen und YouTube */
+.footer-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* Einheitliche Größe für beide Footer-Buttons */
+.share-button,
 .youtube-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  background: #ff0033;
-  color: white;
-  text-decoration: none;
-  border-radius: 8px;
-  padding: 9px 12px;
-  font-size: 13px;
+  gap: 8px;
+
+  height: 50px;
+  padding: 0 12px;
+
+  border: 0;
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: clamp(14px, 3.5vw, 19px);
   font-weight: bold;
+  line-height: 1;
+
+  text-decoration: none;
   white-space: nowrap;
-  transition: background 0.2s;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s,
+    transform 0.15s;
+}
+
+/* Teilen: gelb und quadratisch */
+.share-button {
+  width: 50px;
+  min-width: 50px;
+  padding: 0;
+
+  background: #facc15;
+  color: #111827;
+}
+
+.share-button:hover {
+  background: #eab308;
+}
+
+/* YouTube: rot, gleiche Höhe */
+.youtube-button {
+  background: #ff0033;
+  color: #ffffff;
 }
 
 .youtube-button:hover {
   background: #cc0029;
 }
 
-@media (max-width: 380px) {
+/* Beide Symbole exakt gleich groß */
+.footer-button-icon {
+  display: block;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Dezenter Druckeffekt */
+.share-button:active,
+.youtube-button:active {
+  transform: scale(0.97);
+}
+
+/* Sichtbare Tastaturfokussierung */
+.share-button:focus-visible,
+.youtube-button:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   Kleine Displays
+   ========================================= */
+
+@media (max-width: 440px) {
   .footer {
     flex-direction: column;
+    align-items: stretch;
     gap: 12px;
   }
 
   .tagline {
     text-align: left;
+  }
+
+  .footer-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .share-button,
+  .youtube-button {
+    height: 46px;
+    font-size: clamp(14px, 3.5vw, 19px);
+  }
+
+  .share-button {
+    width: 46px;
+    min-width: 46px;
+  }
+}
+
+@media (max-width: 340px) {
+  .footer-actions {
+    gap: 6px;
+  }
+
+  .youtube-button {
+    gap: 6px;
+    padding: 0 8px;
+    font-size: 14px;
+  }
+
+  .footer-button-icon {
+    width: 22px;
+    height: 22px;
   }
 }
