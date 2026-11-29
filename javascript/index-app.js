@@ -86,30 +86,14 @@
 
     const shareUrl = SHARE_BASE + shareFile;
 
-    /* Hover-Hinweis bleibt dauerhaft unverändert */
+    /* Hover-Hinweis */
     button.title = "Link kopieren";
     button.setAttribute("aria-label", "Link kopieren");
 
-    let copiedTimeout = null;
-
-    /* Link kopieren und Erfolg durch Farbwechsel anzeigen */
+    /* Share-Link ohne sichtbare Rückmeldung kopieren */
     button.addEventListener("click", async function () {
       try {
         await copyToClipboard(shareUrl);
-
-        /* Erfolgreich kopiert: Hellgrau aktivieren */
-        button.classList.add("copied");
-
-        /* Bei erneutem Klick die Zeit neu starten */
-        if (copiedTimeout !== null) {
-          clearTimeout(copiedTimeout);
-        }
-
-        copiedTimeout = setTimeout(function () {
-          button.classList.remove("copied");
-          copiedTimeout = null;
-        }, 2000);
-
       } catch (error) {
         console.error(
           "Share-Link konnte nicht kopiert werden:",
@@ -229,10 +213,7 @@
     document.getElementById("radio-main").hidden = false;
     status.hidden = true;
 
-    /* Das Menüscript wird nach dem DOM-Aufbau geladen.
-       Es benötigt DOMContentLoaded; dieser ist wegen
-       defer bereits eingetreten. */
-
+    /* Menüscript und Radiotechnik laden */
     await loadScript("javascript/menu.js");
     await loadScript("javascript/radio.js");
     await loadScript("https://www.youtube.com/iframe_api");
