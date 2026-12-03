@@ -56,11 +56,6 @@
   #menu-dropdown .menu-decade[data-coming-soon] > summary .menu-arrow {
     display: none !important;
   }
-
-  /* Vorübergehend zurückgestellte Sender */
-  #menu-dropdown .menu-submenu > a[data-temporarily-hidden] {
-    display: none !important;
-  }
 </style>
 
 <nav class="menu-dropdown"
@@ -158,18 +153,10 @@
         <span class="menu-song-count"></span>
       </a>
 
-      <!--
-        1975-1979 RADIO MIX
-        VORÜBERGEHEND AUSGEBLENDET
-        Grund: Coverbild noch nicht vorhanden.
-        Zur Freigabe data-temporarily-hidden entfernen.
-      -->
+      <!-- 1975-1979 RADIO MIX -->
       <a href="./"
          style="color: #facc15;"
-         data-playlist="1975th_radio"
-         data-temporarily-hidden
-         aria-hidden="true"
-         tabindex="-1">
+         data-playlist="1975th_radio">
 
         <svg width="22" height="22"
              viewBox="0 0 24 24" fill="none"
@@ -291,7 +278,7 @@
              stroke-linejoin="round"
              aria-hidden="true">
           <circle cx="12" cy="4" r="2"/>
-          <path d="M12 6 L10 13 L15 16"/>
+          <path d="M5 7L17 3"/>
           <path d="M11 8 L5 5 L3 2"/>
           <path d="M11 9 L17 7 L21 10"/>
           <path d="M10 13 L5 20"/>
